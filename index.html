@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number</title>
+<style>
+* {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;   
+    align-items: center;     
+    height: 100vh;             
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+}
+.guess {
+    text-align: center;
+    width: 700px;
+    padding: 35px 25px;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.guess:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+}
+h1 {
+    color: #222;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+p {
+    color: #555;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+button {
+    padding: 14px 35px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff7eb3, #ff758c);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 118, 148, 0.4);
+    transition: all 0.3s ease;
+}
+button:hover {
+    background: linear-gradient(135deg, #ff5d99, #e8436f);
+    transform: scale(1.07);
+    box-shadow: 0 7px 18px rgba(232, 67, 111, 0.5);
+}
+button:active {
+    transform: scale(0.95);
+}
+
+/* 📱 Small devices */
+@media (max-width: 600px) {
+    .guess {
+        width: 90%;
+        font-size: 14px;
+        padding: 25px 18px;
+    }
+    button {
+        width: 100%;
+        font-size: 15px;
+        padding: 12px;
+    }
+    h1 {
+        font-size: 22px;
+    }
+    p {
+        font-size: 15px;
+    }
+}
+</style>
+
+</head>
+<body>
+    <div class="guess">
+    <h1>JavaScript Guessing Game</h1>
+    <p id="result">Click the button to generate a number and guess it!</p>
+
+    <button onclick="playGame()">Generate & Guess</button>
+    </div>
+    <script>
+        function playGame() {
+            // Generate random number between 1 and 10
+            let randomNumber = Math.floor(Math.random() * 10) + 1;
+            let guess;
+
+            while (guess !== randomNumber) {
+                guess = prompt("Guess the number between 1 and 10:");
+
+                if (guess === null) {
+                    document.getElementById("result").innerText = "❌ Game cancelled.";
+                    return;
+                }
+                if(guess > randomNumber){
+                    alert("Youre Guessing Too High")
+                }
+                else if(guess < randomNumber){
+                    alert("Youre Guessing Too Low")
+                }
+
+                guess = Number(guess);
+
+                if (guess === randomNumber) {
+                    document.getElementById("result").innerText = "🎉 You guessed the number!";
+                } else {
+                    // alert("❌ Wrong! Try again.");
+                    continue
+                }
+            }
+        }
+
+    </script>
+</body>
+</html>
